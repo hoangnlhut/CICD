@@ -9,25 +9,26 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DemoCICD.Application.UseCases.V1.Commands.Product
 {
-    public sealed class CreateProductCommandHandler : ICommandHandler<Command.CreateProduct>
+    public sealed class CreateProductCommandHandler : ICommandHandler<Command.CreateProductCommand>
     {
         private readonly IRepositoryBase<Domain.Entities.Product, Guid> _repository;
-        private readonly IUnitOfWork _unitOfWork;
+        //private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
-        public CreateProductCommandHandler(IRepositoryBase<Domain.Entities.Product, Guid> repository, IUnitOfWork unitOfWork, IMapper mapper)
+        public CreateProductCommandHandler(IRepositoryBase<Domain.Entities.Product, Guid> repository,
+            IMapper mapper)
         {
             _repository = repository;
-            _unitOfWork = unitOfWork;
+            //_unitOfWork = unitOfWork;
             _mapper = mapper;
         }
 
-        public async Task<Result> Handle(Command.CreateProduct request, CancellationToken cancellationToken)
+        public async Task<Result> Handle(Command.CreateProductCommand request, CancellationToken cancellationToken)
         {
             var entity = _mapper.Map<Domain.Entities.Product>(request);
 
             _repository.Add(entity);
-            await _unitOfWork.CommitAsync();
+            //await _unitOfWork.SaveChangesAsync();
 
             return Result.Success();
         }

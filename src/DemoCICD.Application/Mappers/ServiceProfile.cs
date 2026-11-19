@@ -9,8 +9,8 @@ namespace DemoCICD.Application.Mappers
         public ServiceProfile()
         {
             CreateMap<Domain.Entities.Product, Response.ProductResponse>().ReverseMap();
-            CreateMap<Command.CreateProduct, Domain.Entities.Product>().ReverseMap();
-            CreateMap<Command.UpdateProduct, Domain.Entities.Product>().ReverseMap();
+            CreateMap<Command.CreateProductCommand, Domain.Entities.Product>().ReverseMap();
+            CreateMap<Command.UpdateProductCommand, Domain.Entities.Product>().ReverseMap();
             CreateMap<PagedResult<Domain.Entities.Product>, PagedResult<Response.ProductResponse>>().ReverseMap();
         }
     }

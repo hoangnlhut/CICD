@@ -8,20 +8,20 @@ using static DemoCICD.Domain.Exceptions.ProductException;
 
 namespace DemoCICD.Application.UseCases.V1.Commands.Product
 {
-    public sealed class UpdateProductCommandHandler : ICommandHandler<Command.UpdateProduct>
+    public sealed class UpdateProductCommandHandler : ICommandHandler<Command.UpdateProductCommand>
     {
         private readonly IRepositoryBase<Domain.Entities.Product, Guid> _repository;
-        private readonly IUnitOfWork _unitOfWork;
+        //private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
-        public UpdateProductCommandHandler(IRepositoryBase<Domain.Entities.Product, Guid> repository, IUnitOfWork unitOfWork, IMapper mapper)
+        public UpdateProductCommandHandler(IRepositoryBase<Domain.Entities.Product, Guid> repository, IMapper mapper)
         {
             _repository = repository;
-            _unitOfWork = unitOfWork;
+            //_unitOfWork = unitOfWork;
             _mapper = mapper;
         }
 
-        public async Task<Result> Handle(Command.UpdateProduct request, CancellationToken cancellationToken)
+        public async Task<Result> Handle(Command.UpdateProductCommand request, CancellationToken cancellationToken)
         {
             var product = await _repository.FindByIdAsync(request.Id, cancellationToken, null);
             if (product == null)
@@ -32,7 +32,7 @@ namespace DemoCICD.Application.UseCases.V1.Commands.Product
             var entity = _mapper.Map<Domain.Entities.Product>(request);
 
             _repository.Update(entity);
-            await _unitOfWork.CommitAsync();
+            //await _unitOfWork.CommitAsync();
 
             return Result.Success();
         }

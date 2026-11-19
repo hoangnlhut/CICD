@@ -3,7 +3,7 @@ using static DemoCICD.Contract.Services.V1.Product.Command;
 
 namespace DemoCICD.Contract.Services.V1.Product.Validators
 {
-    public class DeleteProductValidator : AbstractValidator<DeleteProduct>
+    public class DeleteProductValidator : AbstractValidator<DeleteProductCommand>
     {
         public DeleteProductValidator()
         {

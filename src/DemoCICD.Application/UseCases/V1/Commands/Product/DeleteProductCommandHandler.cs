@@ -8,20 +8,20 @@ using static DemoCICD.Domain.Exceptions.ProductException;
 
 namespace DemoCICD.Application.UseCases.V1.Commands.Product
 {
-    public sealed class DeleteProductCommandHandler : ICommandHandler<Command.DeleteProduct>
+    public sealed class DeleteProductCommandHandler : ICommandHandler<Command.DeleteProductCommand>
     {
         private readonly IRepositoryBase<Domain.Entities.Product, Guid> _repository;
-        private readonly IUnitOfWork _unitOfWork;
+        //private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
-        public DeleteProductCommandHandler(IRepositoryBase<Domain.Entities.Product, Guid> repository, IUnitOfWork unitOfWork, IMapper mapper)
+        public DeleteProductCommandHandler(IRepositoryBase<Domain.Entities.Product, Guid> repository, IMapper mapper)
         {
             _repository = repository;
-            _unitOfWork = unitOfWork;
+            //_unitOfWork = unitOfWork;
             _mapper = mapper;
         }
 
-        public async Task<Result> Handle(Command.DeleteProduct request, CancellationToken cancellationToken)
+        public async Task<Result> Handle(Command.DeleteProductCommand request, CancellationToken cancellationToken)
         {
             var product = await _repository.FindByIdAsync(request.Id, cancellationToken , null);
             if (product == null)
@@ -30,7 +30,7 @@ namespace DemoCICD.Application.UseCases.V1.Commands.Product
             }
 
             _repository.Remove(product);
-            await _unitOfWork.CommitAsync();
+            //await _unitOfWork.CommitAsync();
 
             return Result.Success();
         }
