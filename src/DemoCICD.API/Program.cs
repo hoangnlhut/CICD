@@ -24,19 +24,20 @@ namespace DemoCICD.API
             builder.Logging.ClearProviders().AddSerilog();
             builder.Host.UseSerilog();
 
-
             //add configuration for the application
-            builder.Services.AddConfigureApplication();
+            builder.Services.AddConfigureMediatR();
+
+            //Api
+            builder.Services.AddControllers().AddApplicationPart(DemoCICD.Presentation.AssemblyReference.Assembly);
+
+            builder.Services.AddTransient<ExceptionHandlingMiddleware>();
 
             // Configure Options and SQL
             builder.Services.ConfigureSqlServerRetryOption(builder.Configuration.GetSection(nameof(SqlServerRetryOptions)));
             builder.Services.AddConfigurePersistenceSqlServer();
             builder.Services.AddRepositoryBaseConfiguration();
 
-            //Api
-            builder.Services.AddControllers().AddApplicationPart(DemoCICD.Presentation.AssemblyReference.Assembly);
-
-            builder.Services.AddTransient<ExceptionHandlingMiddleware>();
+            builder.Services.AddConfigureAutoMapper();
 
             // Configure API versioning first
             builder.Services
@@ -46,7 +47,7 @@ namespace DemoCICD.API
                 .AddSwagger();
 
             builder.Services
-                .AddApiVersioning(options => 
+                .AddApiVersioning(options =>
                 {
                     // Default API version
                     options.DefaultApiVersion = new ApiVersion(1, 0);
