@@ -23,6 +23,7 @@ namespace DemoCICD.Persistence.DependencyInjection.Extensions
                 var connectionString = configuration.GetConnectionString("ConnectionStrings");
                 Console.WriteLine($"Connection String: {connectionString}");
 
+                #region SQL-SERVER-STRATEGY-1
                 optionsBuilder
                 .EnableDetailedErrors()
                 .EnableSensitiveDataLogging()
@@ -37,6 +38,18 @@ namespace DemoCICD.Persistence.DependencyInjection.Extensions
                        maxRetryDelay: options.CurrentValue.MaxRetryDelay,
                        errorNumbersToAdd: options.CurrentValue.ErrorNumbersToAdd))
                        .MigrationsAssembly(typeof(ApplicationDbContext).Assembly.GetName().Name));
+                #endregion
+
+                #region SQL-SERVER-STRATEGY-2
+                //optionsBuilder
+                //    .EnableDetailedErrors()
+                //    .EnableSensitiveDataLogging()
+                //    .UseLazyLoadingProxies() // => If UseLazyLoadingProxies, all of the navigation properties should be VIRTUAL.
+                //    .UseSqlServer(
+                //    connectionString: connectionString,
+                //    sqlServerOptionsAction: optionsBuilder =>
+                //       optionsBuilder.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.GetName().Name));
+                #endregion
             });
 
             services.AddIdentityCore<AppUser>()
