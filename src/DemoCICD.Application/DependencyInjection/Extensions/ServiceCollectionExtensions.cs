@@ -8,22 +8,16 @@ namespace DemoCICD.Application.DependencyInjection.Extensions
 {
     public static class ServiceCollectionExtensions
     {
-        public static IServiceCollection AddConfigureApplication(this IServiceCollection services)
+        public static IServiceCollection AddConfigureMediatR(this IServiceCollection services)
         {
-            services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(AssemblyReference).Assembly));
-            services.AddApplicationValidation();
-            services.AddApplicationMapping();
+            services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(AssemblyReference).Assembly))
+                 .AddScoped(typeof(IPipelineBehavior<,>), typeof(ValidationPipeLineBehavior<,>))
+                 .AddScoped(typeof(IPipelineBehavior<,>), typeof(TransactionPipelineBehavior<,>))
+                 .AddValidatorsFromAssembly(Contract.AssemblyReference.Assembly, includeInternalTypes: true);
             return services;
         }
 
-        private static IServiceCollection AddApplicationValidation(this IServiceCollection services)
-        {
-            services.AddScoped(typeof(IPipelineBehavior<,>), typeof(ValidationPipeLineBehavior<,>));
-            services.AddValidatorsFromAssembly(Contract.AssemblyReference.Assembly, includeInternalTypes: true);
-            return services;
-        }
-
-        private static IServiceCollection AddApplicationMapping(this IServiceCollection services)
+        public static IServiceCollection AddConfigureAutoMapper(this IServiceCollection services)
         {
             services.AddAutoMapper(typeof(ServiceProfile));
             return services;
