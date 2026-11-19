@@ -50,7 +50,7 @@ namespace DemoCICD.Presentation.Controllers.V1
         [HttpPost(Name = "CreateProduct")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> CreateProduct([FromBody] Command.CreateProduct request)
+        public async Task<IActionResult> CreateProduct([FromBody] Command.CreateProductCommand request)
         {
             var result = await Sender.Send(request);
             return Ok(result);
@@ -59,9 +59,9 @@ namespace DemoCICD.Presentation.Controllers.V1
         [HttpPut("{productId}", Name = "UpdateProduct")]
         [ProducesResponseType(typeof(Result), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> Update(Guid productId, [FromBody] Command.UpdateProduct request)
+        public async Task<IActionResult> Update(Guid productId, [FromBody] Command.UpdateProductCommand request)
         {
-            var updateProductCommand = new Command.UpdateProduct(productId, request.Name, request.Price, request.Description);
+            var updateProductCommand = new Command.UpdateProductCommand(productId, request.Name, request.Price, request.Description);
 
             var result = await Sender.Send(updateProductCommand);
             return Ok(result);
@@ -72,7 +72,7 @@ namespace DemoCICD.Presentation.Controllers.V1
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Delete(Guid productId)
         {
-            var command = new Command.DeleteProduct(productId);
+            var command = new Command.DeleteProductCommand(productId);
             var result = await Sender.Send(command);
             return Ok(result);
         }
