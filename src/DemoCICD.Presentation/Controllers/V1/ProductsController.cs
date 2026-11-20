@@ -53,6 +53,12 @@ namespace DemoCICD.Presentation.Controllers.V1
         public async Task<IActionResult> CreateProduct([FromBody] Command.CreateProductCommand request)
         {
             var result = await Sender.Send(request);
+
+            if (result.IsFailure)
+            {
+                return this.HandlerFailure(result);
+            }
+
             return Ok(result);
         }
 
