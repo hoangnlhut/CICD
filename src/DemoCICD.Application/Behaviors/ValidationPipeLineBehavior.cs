@@ -17,7 +17,6 @@ namespace DemoCICD.Application.Behaviors
 
         public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken cancellationToken)
         {
-            Console.WriteLine($"ValidationPipeLineBehavior FIRSTTTTTTT: {typeof(TRequest).Name}");
             if (!_validators.Any())
             {
                 return await next();
@@ -36,18 +35,15 @@ namespace DemoCICD.Application.Behaviors
                 return CreateValidationResult<TResponse>(errors);
             }
 
-            var response = await next();
-
-            Console.WriteLine($"ValidationPipeLineBehavior FIRSTTTTTTT: COMPLETED");
-
-            return response;
+            return await next();
         }
 
         private static TResult CreateValidationResult<TResult>(Error[] errors)
+            where TResult : Result
         {
-            if(typeof(TResult) == typeof(Result))
+            if (typeof(TResult) == typeof(Result))
             {
-                return (TResult)(object)ValidationResultT<Result>.WithErrors(errors);
+                return (ValidationResult.WithErrors(errors) as TResult) !;
             }
 
             object validationResult = typeof(ValidationResultT<>)

@@ -11,8 +11,11 @@ namespace DemoCICD.Application.DependencyInjection.Extensions
         public static IServiceCollection AddConfigureMediatR(this IServiceCollection services)
         {
             services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(AssemblyReference).Assembly))
+                 //.AddScoped(typeof(IPipelineBehavior<,>), typeof(ValidationDefaultBehavior<,>))
                  .AddScoped(typeof(IPipelineBehavior<,>), typeof(ValidationPipeLineBehavior<,>))
+                 .AddScoped(typeof(IPipelineBehavior<,>), typeof(PerformancePipelineBehavior<,>))
                  .AddScoped(typeof(IPipelineBehavior<,>), typeof(TransactionPipelineBehavior<,>))
+                 .AddScoped(typeof(IPipelineBehavior<,>), typeof(TracingPipelineBehavior<,>))
                  .AddValidatorsFromAssembly(Contract.AssemblyReference.Assembly, includeInternalTypes: true);
             return services;
         }
