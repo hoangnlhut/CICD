@@ -11,13 +11,11 @@ namespace DemoCICD.Application.UseCases.V1.Commands.Product
     public sealed class DeleteProductCommandHandler : ICommandHandler<Command.DeleteProductCommand>
     {
         private readonly IRepositoryBase<Domain.Entities.Product, Guid> _repository;
-        //private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
         public DeleteProductCommandHandler(IRepositoryBase<Domain.Entities.Product, Guid> repository, IMapper mapper)
         {
             _repository = repository;
-            //_unitOfWork = unitOfWork;
             _mapper = mapper;
         }
 
@@ -30,7 +28,6 @@ namespace DemoCICD.Application.UseCases.V1.Commands.Product
             }
 
             _repository.Remove(product);
-            //await _unitOfWork.CommitAsync();
 
             return Result.Success();
         }

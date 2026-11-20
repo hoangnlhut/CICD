@@ -12,14 +12,12 @@ namespace DemoCICD.Application.UseCases.V1.Commands.Product
     public sealed class CreateProductCommandHandler : ICommandHandler<Command.CreateProductCommand>
     {
         private readonly IRepositoryBase<Domain.Entities.Product, Guid> _repository;
-        //private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
         public CreateProductCommandHandler(IRepositoryBase<Domain.Entities.Product, Guid> repository,
             IMapper mapper)
         {
             _repository = repository;
-            //_unitOfWork = unitOfWork;
             _mapper = mapper;
         }
 
@@ -28,7 +26,6 @@ namespace DemoCICD.Application.UseCases.V1.Commands.Product
             var entity = _mapper.Map<Domain.Entities.Product>(request);
 
             _repository.Add(entity);
-            //await _unitOfWork.SaveChangesAsync();
 
             return Result.Success();
         }
