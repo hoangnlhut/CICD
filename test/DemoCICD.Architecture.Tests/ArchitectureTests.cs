@@ -166,23 +166,23 @@ namespace DemoCICD.Architecture.Tests
         #endregion
 
         #region ========================Command Tests==========================
-        //#region Command interface should have naming convention of ending with "Command"
-        //[Fact]
-        //public void CommandInterface_Should_Have_NamingConvention_EndingWithCommand()
-        //{
-        //    // Arrange
-        //    var assembly = typeof(Contract.AssemblyReference).Assembly;
-        //    // Act
-        //    var testResult = Types.InAssembly(assembly)
-        //        .That()
-        //        .ImplementInterface(typeof(ICommand))
-        //        .Should()
-        //        .HaveNameEndingWith("Command")
-        //        .GetResult();
-        //    // Assert
-        //    testResult.IsSuccessful.Should().BeTrue();
-        //}
-        //#endregion
+        #region Command interface should have naming convention of ending with "Command"
+        [Fact]
+        public void CommandInterface_Should_Have_NamingConvention_EndingWithCommand()
+        {
+            // Arrange
+            var assembly = typeof(Contract.AssemblyReference).Assembly;
+            // Act
+            var testResult = Types.InAssembly(assembly)
+                .That()
+                .ImplementInterface(typeof(ICommand))
+                .Should()
+                .HaveNameEndingWith("Command")
+                .GetResult();
+            // Assert
+            testResult.IsSuccessful.Should().BeTrue();
+        }
+        #endregion
 
         #region CommandT interface should have naming convention of ending with "Command"
         [Fact]
