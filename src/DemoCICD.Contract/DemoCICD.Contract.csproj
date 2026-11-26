@@ -9,8 +9,8 @@
   <ItemGroup>
     <Folder Include="DataTransferObjects\" />
     <Folder Include="JsonConverters\" />
-    <Folder Include="Services\V2\" />
     <Folder Include="Services\V1\Order\" />
+    <Folder Include="Services\V2\Order\" />
   </ItemGroup>
 
   <ItemGroup>
