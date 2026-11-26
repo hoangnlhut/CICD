@@ -9,6 +9,7 @@
     <Project Path="src/DemoCICD.Application/DemoCICD.Application.csproj" />
     <Project Path="src/DemoCICD.Contract/DemoCICD.Contract.csproj" Id="9ef185b0-3f73-4cc7-9906-63e7516d7a5c" />
     <Project Path="src/DemoCICD.Domain/DemoCICD.Domain.csproj" />
+    <Project Path="src/DemoCICD.Infrastructure.Dapper/DemoCICD.Infrastructure.Dapper.csproj" Id="ea894c9c-c49f-44d3-aa21-a2f5b7379a17" />
     <Project Path="src/DemoCICD.Infrastructure/DemoCICD.Infrastructure.csproj" />
     <Project Path="src/DemoCICD.Persistence/DemoCICD.Persistence.csproj" />
     <Project Path="src/DemoCICD.Presentation/DemoCICD.Presentation.csproj" />
