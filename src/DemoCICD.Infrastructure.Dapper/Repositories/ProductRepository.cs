@@ -49,7 +49,7 @@ namespace DemoCICD.Infrastructure.Dapper.Repositories
             {
                 await connection.OpenAsync();
                 var result = await connection.QueryAsync<Product>(sql);
-                return (IReadOnlyList<Product>)result;
+                return result.ToList();
             }
         }
 
