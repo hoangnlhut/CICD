@@ -7,6 +7,7 @@ using DemoCICD.Persistence.DependencyInjection.Extensions;
 using DemoCICD.Persistence.DependencyInjection.Options;
 using MicroElements.Swashbuckle.FluentValidation.AspNetCore;
 using Serilog;
+using DemoCICD.Infrastructure.Dapper.DependencyInjection.Extensions;
 
 namespace DemoCICD.API
 {
@@ -37,6 +38,10 @@ namespace DemoCICD.API
             builder.Services.AddConfigurePersistenceSqlServer();
             builder.Services.AddRepositoryBaseConfiguration();
 
+            //add dapper
+            builder.Services.AddInfrastructureDapper();
+
+            //add automapper
             builder.Services.AddConfigureAutoMapper();
 
             // Configure API versioning first
