@@ -12,7 +12,7 @@ namespace DemoCICD.Contract.Services.V2.Product
 {
     public static class Query
     {
-        public record GetProductsQuery(string? searchTerm, string? sortColumn, string? sortOrder, IDictionary<string, SortOrder>? sortColumnAndOrder, int pageIndex, int pageSize) : IQuery<PagedResult<ProductResponse>>;
+        public record GetProductsQuery() : IQuery<List<ProductResponse>>;
         public record GetProductByIdQuery(Guid id) : IQuery<ProductResponse>;
     }
 }
