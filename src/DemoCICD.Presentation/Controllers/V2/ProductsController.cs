@@ -1,0 +1,76 @@
+﻿using Asp.Versioning;
+using DemoCICD.Contract.Extensions;
+using DemoCICD.Contract.Services.V2.Product;
+using DemoCICD.Contract.Shared;
+using DemoCICD.Presentation.Abstractions;
+using MediatR;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using DemoCICD.Contract.Services.V2.Product;
+
+namespace DemoCICD.Presentation.Controllers.V2
+{
+    [ApiVersion(2.0)]
+    public class ProductsController : ApiController
+    {
+        public ProductsController(ISender sender) : base(sender)
+        {
+        }
+
+
+        [HttpGet(Name = "GetProducts")]
+        [ProducesResponseType(typeof(ResultT<List<Response.ProductResponse>>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> Products()
+        {
+            var result = await Sender.Send(new Query.GetProductsQuery());
+            return Ok(result);
+        }
+
+        [HttpGet("{productId}", Name = "GetProductById")]
+        [ProducesResponseType(typeof(ResultT<Response.ProductResponse>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> ProductById(Guid productId)
+        {
+            var query = new Query.GetProductByIdQuery(productId);
+            var result = await Sender.Send(query);
+            return Ok(result);
+        }
+
+        [HttpPost(Name = "CreateProduct")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> CreateProduct([FromBody] Command.CreateProductCommand request)
+        {
+            var result = await Sender.Send(request);
+
+            if (result.IsFailure)
+            {
+                return this.HandlerFailure(result);
+            }
+
+            return Ok(result);
+        }
+
+        [HttpPut("{productId}", Name = "UpdateProduct")]
+        [ProducesResponseType(typeof(Result), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> Update(Guid productId, [FromBody] Command.UpdateProductCommand request)
+        {
+            var updateProductCommand = new Command.UpdateProductCommand(productId, request.Name, request.Price, request.Description);
+
+            var result = await Sender.Send(updateProductCommand);
+            return Ok(result);
+        }
+
+        [HttpDelete("{productId}", Name = "DeleteProduct")]
+        [ProducesResponseType(typeof(Result), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> Delete(Guid productId)
+        {
+            var command = new Command.DeleteProductCommand(productId);
+            var result = await Sender.Send(command);
+            return Ok(result);
+        }
+    }
+}
