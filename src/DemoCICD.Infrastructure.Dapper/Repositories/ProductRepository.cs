@@ -3,7 +3,6 @@ using DemoCICD.Domain.Abstractions.Dappers.Repositories.Product;
 using DemoCICD.Domain.Entities;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
-using System.Collections.ObjectModel;
 using static Dapper.SqlMapper;
 
 namespace DemoCICD.Infrastructure.Dapper.Repositories
@@ -19,7 +18,7 @@ namespace DemoCICD.Infrastructure.Dapper.Repositories
 
         public async Task<int> AddAsync(Product entity)
         {
-            var sql = "Insert Into Product (Id, Name, Price, Desription) VALUES (@Id, @Name, @Price, @Desription)";
+            var sql = "INSERT INTO Product (Id, Name, Price, Description) VALUES (@Id, @Name, @Price, @Description)";
 
             using(var connection = new SqlConnection(_configuration.GetConnectionString("ConnectionStrings")))
             {
@@ -43,7 +42,7 @@ namespace DemoCICD.Infrastructure.Dapper.Repositories
 
         public async Task<IReadOnlyList<Product>> GetAllAsync()
         {
-            var sql = "SELET Id, Name, Price, Description FROM Product";
+            var sql = "SELECT Id, Name, Price, Description FROM Product";
 
             using (var connection = new SqlConnection(_configuration.GetConnectionString("ConnectionStrings")))
             {
@@ -55,7 +54,7 @@ namespace DemoCICD.Infrastructure.Dapper.Repositories
 
         public async Task<Product?> GetByIdAsync(Guid id)
         {
-            var sql = "SELET Id, Name, Price, Description  FROM Product WHERE Id = @Id";
+            var sql = "SELECT Id, Name, Price, Description  FROM Product WHERE Id = @Id";
 
             using (var connection = new SqlConnection(_configuration.GetConnectionString("ConnectionStrings")))
             {
