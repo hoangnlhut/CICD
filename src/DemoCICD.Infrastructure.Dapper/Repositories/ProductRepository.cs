@@ -1,28 +1,26 @@
 ﻿using Dapper;
+using DemoCICD.Domain.Abstractions.Dappers.ConnectionFactory;
 using DemoCICD.Domain.Abstractions.Dappers.Repositories.Product;
 using DemoCICD.Domain.Entities;
-using Microsoft.Data.SqlClient;
-using Microsoft.Extensions.Configuration;
 using static Dapper.SqlMapper;
 
 namespace DemoCICD.Infrastructure.Dapper.Repositories
 {
     public class ProductRepository : IProductRepository
     {
-        private readonly IConfiguration _configuration;
+        private readonly IDbConnectionFactory _dbConnectionFactory;
 
-        public ProductRepository(IConfiguration configuration)
+        public ProductRepository(IDbConnectionFactory dbConnectionFactory)
         {
-            _configuration = configuration;
+            _dbConnectionFactory = dbConnectionFactory;
         }
 
         public async Task<int> AddAsync(Product entity)
         {
             var sql = "INSERT INTO Product (Id, Name, Price, Description) VALUES (@Id, @Name, @Price, @Description)";
 
-            using(var connection = new SqlConnection(_configuration.GetConnectionString("ConnectionStrings")))
+            using (var connection = await _dbConnectionFactory.CreateConnectionAsync())
             {
-                await connection.OpenAsync();
                 var result = await connection.ExecuteAsync(sql, entity);
                 return result;
             }
@@ -32,10 +30,9 @@ namespace DemoCICD.Infrastructure.Dapper.Repositories
         {
             var sql = "DELETE FROM Product WHERE Id = @Id";
 
-            using (var connection = new SqlConnection(_configuration.GetConnectionString("ConnectionStrings")))
+            using (var connection = await _dbConnectionFactory.CreateConnectionAsync())
             {
-                await connection.OpenAsync();
-                var result = await connection.ExecuteAsync(sql, new { Id = id});
+                var result = await connection.ExecuteAsync(sql, new { Id = id });
                 return result;
             }
         }
@@ -44,9 +41,8 @@ namespace DemoCICD.Infrastructure.Dapper.Repositories
         {
             var sql = "SELECT Id, Name, Price, Description FROM Product";
 
-            using (var connection = new SqlConnection(_configuration.GetConnectionString("ConnectionStrings")))
+            using (var connection = await _dbConnectionFactory.CreateConnectionAsync())
             {
-                await connection.OpenAsync();
                 var result = await connection.QueryAsync<Product>(sql);
                 return result.ToList();
             }
@@ -56,9 +52,8 @@ namespace DemoCICD.Infrastructure.Dapper.Repositories
         {
             var sql = "SELECT Id, Name, Price, Description  FROM Product WHERE Id = @Id";
 
-            using (var connection = new SqlConnection(_configuration.GetConnectionString("ConnectionStrings")))
+            using (var connection = await _dbConnectionFactory.CreateConnectionAsync())
             {
-                await connection.OpenAsync();
                 var result = await connection.QuerySingleOrDefaultAsync<Product>(sql, new { Id = id });
                 return result;
             }
@@ -68,9 +63,8 @@ namespace DemoCICD.Infrastructure.Dapper.Repositories
         {
             var sql = "UPDATE Product SET Name = @Name, Price = @Price, Description = @Description WHERE Id = @Id";
 
-            using (var connection = new SqlConnection(_configuration.GetConnectionString("ConnectionStrings")))
+            using (var connection = await _dbConnectionFactory.CreateConnectionAsync())
             {
-                await connection.OpenAsync();
                 var result = await connection.ExecuteAsync(sql, entity);
                 return result;
             }

@@ -1,5 +1,6 @@
 ﻿
 using DemoCICD.Domain.Abstractions.Dappers;
+using DemoCICD.Domain.Abstractions.Dappers.ConnectionFactory;
 using DemoCICD.Domain.Abstractions.Dappers.Repositories;
 using DemoCICD.Domain.Abstractions.Dappers.Repositories.Product;
 using DemoCICD.Infrastructure.Dapper.Repositories;
@@ -13,6 +14,7 @@ namespace DemoCICD.Infrastructure.Dapper.DependencyInjection.Extensions
         {
             services.AddTransient<IProductRepository, ProductRepository>();
             services.AddTransient<IUnitOfWork, UnitOfWork>();
+            services.AddSingleton<IDbConnectionFactory, SqlConnectionFactory>();
             return services;
         }
     }
