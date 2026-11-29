@@ -23,9 +23,9 @@ namespace DemoCICD.Application.UseCases.V2.Commands.Product
             var entity = _mapper.Map<Domain.Entities.Product>(request);
             entity.Id = Guid.CreateVersion7();
 
-            await _unitOfWork.ProductRepository.AddAsync(entity);
+            var result = await _unitOfWork.ProductRepository.AddAsync(entity);
 
-            return Result.Success();
+            return Result.Success(result);
         }
     }
 }

@@ -24,9 +24,9 @@ namespace DemoCICD.Application.UseCases.V2.Commands.Product
                 throw new ProductNotFoundException(request.Id);
             }
 
-            await _unitOfWork.ProductRepository.DeleteAsync(product.Id);
+            var result = await _unitOfWork.ProductRepository.DeleteAsync(product.Id);
 
-            return Result.Success();
+            return Result.Success(result);
         }
     }
 }

@@ -29,9 +29,9 @@ namespace DemoCICD.Application.UseCases.V2.Commands.Product
 
             var entity = _mapper.Map<Domain.Entities.Product>(request);
 
-            await _unitOfWork.ProductRepository.UpdateAsync(entity);
+            var result = await _unitOfWork.ProductRepository.UpdateAsync(entity);
 
-            return Result.Success();
+            return Result.Success(result);
         }
     }
 }
