@@ -20,6 +20,7 @@ namespace DemoCICD.Application.Mappers
             CreateMap<Domain.Entities.Product, Version2.Response.ProductResponse>().ReverseMap();
             CreateMap<Version2.Command.CreateProductCommand, Domain.Entities.Product>().ReverseMap();
             CreateMap<Version2.Command.UpdateProductCommand, Domain.Entities.Product>().ReverseMap();
+            CreateMap<PagedResult<Domain.Entities.Product>, PagedResult<Version2.Response.ProductResponse>>().ReverseMap();
             #endregion
         }
     }
