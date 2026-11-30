@@ -1,7 +1,12 @@
 ﻿using Dapper;
+using DemoCICD.Contract.Enumerations;
+using DemoCICD.Contract.Services.V2.Product;
+using DemoCICD.Contract.Shared;
 using DemoCICD.Domain.Abstractions.Dappers.ConnectionFactory;
 using DemoCICD.Domain.Abstractions.Dappers.Repositories.Product;
 using DemoCICD.Domain.Entities;
+using System.Globalization;
+using System.Linq.Expressions;
 using static Dapper.SqlMapper;
 
 namespace DemoCICD.Infrastructure.Dapper.Repositories
@@ -39,7 +44,53 @@ namespace DemoCICD.Infrastructure.Dapper.Repositories
 
         public async Task<IReadOnlyList<Product>> GetAllAsync()
         {
+
+
             var sql = "SELECT Id, Name, Price, Description FROM Product";
+
+            using (var connection = await _dbConnectionFactory.CreateConnectionAsync())
+            {
+                var result = await connection.QueryAsync<Product>(sql);
+                return result.ToList();
+            }
+        }
+
+        public async Task<IReadOnlyList<Product>> GetAllAsync(Query.GetProductsQuery request)
+        {
+            #region build query
+            var sql = string.IsNullOrWhiteSpace(request.searchTerm)
+                   ? @$"SELECT * FROM {nameof(Domain.Entities.Product)} ORDER BY "
+                   : @$"SELECT * FROM {nameof(Domain.Entities.Product)}
+                        WHERE {nameof(Domain.Entities.Product.Name)} LIKE '%{request.searchTerm}%'
+                        OR {nameof(Domain.Entities.Product.Description)} LIKE '%{request.searchTerm}%' ORDER BY ";
+
+            if (request.sortColumnAndOrder.Any())
+            {
+                foreach (var item in request.sortColumnAndOrder)
+                    sql += item.Value == SortOrder.Descending
+                        ? $"{item.Key} DESC, "
+                        : $"{item.Key} ASC, ";
+            }
+            else
+            {
+                string getProperty = request.sortColumn?.ToLower(CultureInfo.CurrentCulture) switch
+                {
+                    "name" => "Name",
+                    "price" => "Price",
+                    "description" => "Description",
+                    _ => "Id"
+                    // _ => product => product.CreatedDate // Default Sort Descending on CreatedDate column
+                };
+
+                sql += request.sortOrder == SortOrder.Descending
+                        ? $"{getProperty} DESC, "
+                        : $"{getProperty} ASC, ";
+            }
+
+            sql = sql.Remove(sql.Length - 2);
+
+            sql += $" OFFSET {(request.pageIndex - 1) * request.pageSize} ROWS FETCH NEXT {request.pageSize} ROWS ONLY";
+            #endregion
 
             using (var connection = await _dbConnectionFactory.CreateConnectionAsync())
             {
