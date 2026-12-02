@@ -42,9 +42,6 @@ namespace DemoCICD.Presentation.APIs.Products
             return builder;
         }
 
-     
-
-
         public static async Task<IResult> GetProducts(ISender sender, string? serchTerm = null, string? sortColumn = null, string? sortOrder = null, string? sortColumnAndOrder = null, int pageIndex = 1, int pageSize = 10)
         {
             var result = await sender.Send(new Query.GetProductsQuery(serchTerm, sortColumn,
