@@ -8,6 +8,8 @@ using DemoCICD.Persistence.DependencyInjection.Options;
 using MicroElements.Swashbuckle.FluentValidation.AspNetCore;
 using Serilog;
 using DemoCICD.Infrastructure.Dapper.DependencyInjection.Extensions;
+using DemoCICD.Presentation.APIs.Products;
+using Carter;
 
 namespace DemoCICD.API
 {
@@ -33,10 +35,14 @@ namespace DemoCICD.API
 
             builder.Services.AddTransient<ExceptionHandlingMiddleware>();
 
+
             // Configure Options and SQL
             builder.Services.ConfigureSqlServerRetryOption(builder.Configuration.GetSection(nameof(SqlServerRetryOptions)));
             builder.Services.AddConfigurePersistenceSqlServer();
             builder.Services.AddRepositoryBaseConfiguration();
+
+            // add carter
+            builder.Services.AddCarter();
 
             //add dapper
             builder.Services.AddInfrastructureDapper();
@@ -78,6 +84,13 @@ namespace DemoCICD.API
             var app = builder.Build();
 
             app.UseMiddleware<ExceptionHandlingMiddleware>();
+
+            // Add API Endpoint
+            app.NewVersionedApi("products-minimal-show-on-swagger").MapProductApiV1().MapProductApiV2();
+
+            // Add API Endpoint with Carter
+            app.MapCarter();
+
 
             app.UseHttpsRedirection();
 
